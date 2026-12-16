@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.88.1-backpatch-00001
+baseline: v3.88.0+backpatch.baseline
+fixes:
+  - cve: CVE-2026-105847
+    upstream_fix_url: https://github.com/payloadcms/payload/commit/caa3f69b5aecc6e7c2b459ed87972cbca9f33ee5
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-105847
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-payload/compare/360fe6771a15~1...aa7708777ba1
+    basis: backport
+    artifacts:
+      - payload
+    note: "New in this release; upstream's fix in 3.90.0. It closes the advisory: Payload: Polymorphic join queries could disclose hidden fields."
+tests:
+  commit: aa7708777ba1259c793d5bf3f5f62fdc7132518d
+  command: pnpm 11.9.0 install --frozen-lockfile --ignore-scripts at the tested commit, turbo build --filter payload, pnpm pack in packages/payload, then vitest run --project unit packages/payload/ with the JUnit reporter
+  runtime: Node.js v24.13.0, pnpm 11.9.0, vitest from the lockfile, macOS 27.2 arm64
+  report: payload-3.88.1-backpatch-00001-tests.zip
+  report_sha256: 785f64164784a2e0166e20f6f270c14447c49b19d8428eba80c9f8d3aaa17e4d
+  result: pass
+  note: "upstream's vitest unit project on packages/payload (its src/**/*.spec.ts), on the tested commit's source at the tested commit: 714 tests, 714 passed, 0 failed, 0 skipped. The CVE tests (packages/payload/src/database/queryValidation/validateSearchParams.spec.ts), with this release's production lines reverted at the tested commit: 3 tests, 2 passed, 1 failed, 0 skipped; with them: 3 tests, 3 passed, 0 failed, 0 skipped. Built with turbo build --filter payload (swc and tsc in packages/payload) in a directory named payload, 2628 of npmjs's 2632 files for 3.88.0 are identical; the rest are dist/database/queryValidation/validateSearchParams.d.ts.map, dist/database/queryValidation/validateSearchParams.js, dist/database/queryValidation/validateSearchParams.js.map, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
