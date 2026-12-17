@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.88.1-backpatch-00001
+release: 3.88.1-backpatch-00002
 baseline: v3.88.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-105847
@@ -10,12 +10,20 @@ fixes:
     basis: backport
     artifacts:
       - payload
-    note: "New in this release; upstream's fix in 3.90.0. It closes the advisory: Payload: Polymorphic join queries could disclose hidden fields."
+    note: "Carried from 3.88.1-backpatch-00001; upstream's fix in 3.90.0. It closes the advisory: Payload: Polymorphic join queries could disclose hidden fields."
+  - cve: CVE-2026-105853
+    upstream_fix_url: https://github.com/payloadcms/payload/commit/f5f1283d275c58b30e2faa6be7cdc4d49451ea91
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-105853
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-payload/compare/1ae845622b2a~1...f33c33eb33e6
+    basis: backport
+    artifacts:
+      - payload
+    note: "New in this release; upstream's fix in 3.90.0. It closes the advisory: Payload: Token refresh and password reset responses may expose restricted user fields."
 tests:
-  commit: aa7708777ba1259c793d5bf3f5f62fdc7132518d
+  commit: f33c33eb33e601fb4e7f2bbb91bc1ae8eb45e75e
   command: pnpm 11.9.0 install --frozen-lockfile --ignore-scripts at the tested commit, turbo build --filter payload, pnpm pack in packages/payload, then vitest run --project unit packages/payload/ with the JUnit reporter
   runtime: Node.js v24.13.0, pnpm 11.9.0, vitest from the lockfile, macOS 27.2 arm64
-  report: payload-3.88.1-backpatch-00001-tests.zip
-  report_sha256: 785f64164784a2e0166e20f6f270c14447c49b19d8428eba80c9f8d3aaa17e4d
+  report: payload-3.88.1-backpatch-00002-tests.zip
+  report_sha256: fbd8a4ae137cf890409ee9749b7540905e78134bc266c2c0f215bb9ae3dc87d3
   result: pass
-  note: "upstream's vitest unit project on packages/payload (its src/**/*.spec.ts), on the tested commit's source at the tested commit: 714 tests, 714 passed, 0 failed, 0 skipped. The CVE tests (packages/payload/src/database/queryValidation/validateSearchParams.spec.ts), with this release's production lines reverted at the tested commit: 3 tests, 2 passed, 1 failed, 0 skipped; with them: 3 tests, 3 passed, 0 failed, 0 skipped. Built with turbo build --filter payload (swc and tsc in packages/payload) in a directory named payload, 2628 of npmjs's 2632 files for 3.88.0 are identical; the rest are dist/database/queryValidation/validateSearchParams.d.ts.map, dist/database/queryValidation/validateSearchParams.js, dist/database/queryValidation/validateSearchParams.js.map, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
+  note: "upstream's vitest unit project on packages/payload (its src/**/*.spec.ts), on the tested commit's source at the tested commit: 716 tests, 716 passed, 0 failed, 0 skipped. The CVE tests (packages/payload/src/auth/operations/refresh.spec.ts), with this release's production lines reverted at the tested commit: 2 tests, 1 passed, 1 failed, 0 skipped; with them: 2 tests, 2 passed, 0 failed, 0 skipped. Built with turbo build --filter payload (swc and tsc in packages/payload) in a directory named payload, 2625 of npmjs's 2632 files for 3.88.0 are identical; the rest are dist/auth/operations/refresh.d.ts.map, dist/auth/operations/refresh.js, dist/auth/operations/refresh.js.map, dist/database/queryValidation/validateSearchParams.d.ts.map, dist/database/queryValidation/validateSearchParams.js, dist/database/queryValidation/validateSearchParams.js.map, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
