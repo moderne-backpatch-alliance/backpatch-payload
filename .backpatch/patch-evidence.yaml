@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.88.1-backpatch-00002
+release: 3.88.1-backpatch-00003
 baseline: v3.88.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-105847
@@ -18,12 +18,20 @@ fixes:
     basis: backport
     artifacts:
       - payload
-    note: "New in this release; upstream's fix in 3.90.0. It closes the advisory: Payload: Token refresh and password reset responses may expose restricted user fields."
+    note: "Carried from 3.88.1-backpatch-00002; upstream's fix in 3.90.0. It closes the advisory: Payload: Token refresh and password reset responses may expose restricted user fields."
+  - cve: CVE-2026-105854
+    upstream_fix_url: https://github.com/payloadcms/payload/commit/0084bd51fb7742b26a88431bb84cb1696857e6dc
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-105854
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-payload/commit/c52f299f7eba
+    basis: backport
+    artifacts:
+      - payload
+    note: "New in this release; upstream's fix in 3.90.0. It closes the advisory: Payload: ReDoS in Multipart Content-Type Validation."
 tests:
-  commit: f33c33eb33e601fb4e7f2bbb91bc1ae8eb45e75e
+  commit: c52f299f7ebaf844801575acb7d97a5f46952dd0
   command: pnpm 11.9.0 install --frozen-lockfile --ignore-scripts at the tested commit, turbo build --filter payload, pnpm pack in packages/payload, then vitest run --project unit packages/payload/ with the JUnit reporter
   runtime: Node.js v24.13.0, pnpm 11.9.0, vitest from the lockfile, macOS 27.2 arm64
-  report: payload-3.88.1-backpatch-00002-tests.zip
-  report_sha256: fbd8a4ae137cf890409ee9749b7540905e78134bc266c2c0f215bb9ae3dc87d3
+  report: payload-3.88.1-backpatch-00003-tests.zip
+  report_sha256: 5eea80be6caf6f2a1d267d1752ed08823796648c6d8b0fbfb3c1d8396f8a9875
   result: pass
-  note: "upstream's vitest unit project on packages/payload (its src/**/*.spec.ts), on the tested commit's source at the tested commit: 716 tests, 716 passed, 0 failed, 0 skipped. The CVE tests (packages/payload/src/auth/operations/refresh.spec.ts), with this release's production lines reverted at the tested commit: 2 tests, 1 passed, 1 failed, 0 skipped; with them: 2 tests, 2 passed, 0 failed, 0 skipped. Built with turbo build --filter payload (swc and tsc in packages/payload) in a directory named payload, 2625 of npmjs's 2632 files for 3.88.0 are identical; the rest are dist/auth/operations/refresh.d.ts.map, dist/auth/operations/refresh.js, dist/auth/operations/refresh.js.map, dist/database/queryValidation/validateSearchParams.d.ts.map, dist/database/queryValidation/validateSearchParams.js, dist/database/queryValidation/validateSearchParams.js.map, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
+  note: "upstream's vitest unit project on packages/payload (its src/**/*.spec.ts), on the tested commit's source at the tested commit: 750 tests, 750 passed, 0 failed, 0 skipped. The CVE tests (packages/payload/src/uploads/fetchAPI-multipart/processMultipart.spec.ts), with this release's production lines reverted at the tested commit: 34 tests, 10 passed, 24 failed, 0 skipped; with them: 34 tests, 34 passed, 0 failed, 0 skipped. Built with turbo build --filter payload (swc and tsc in packages/payload) in a directory named payload, 2610 of npmjs's 2632 files for 3.88.0 are identical; the rest are dist/auth/operations/refresh.d.ts.map, dist/auth/operations/refresh.js, dist/auth/operations/refresh.js.map, dist/config/types.d.ts, dist/config/types.d.ts.map, dist/config/types.js.map, dist/database/queryValidation/validateSearchParams.d.ts.map, dist/database/queryValidation/validateSearchParams.js, dist/database/queryValidation/validateSearchParams.js.map, dist/index.bundled.d.ts, dist/uploads/fetchAPI-multipart/handlers.d.ts, dist/uploads/fetchAPI-multipart/handlers.d.ts.map, dist/uploads/fetchAPI-multipart/handlers.js, dist/uploads/fetchAPI-multipart/handlers.js.map, dist/uploads/fetchAPI-multipart/index.d.ts.map, dist/uploads/fetchAPI-multipart/index.js, dist/uploads/fetchAPI-multipart/index.js.map, dist/uploads/fetchAPI-multipart/processMultipart.d.ts, dist/uploads/fetchAPI-multipart/processMultipart.d.ts.map, dist/uploads/fetchAPI-multipart/processMultipart.js, dist/uploads/fetchAPI-multipart/processMultipart.js.map, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
